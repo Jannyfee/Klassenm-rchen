@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Unser Klassenmärchen</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  :root{
+    --parchment:#f4ead2;
+    --parchment-light:#fff9ec;
+    --parchment-dark:#dfcda7;
+    --card:#fffaf0;
+    --ink:#2a2119;
+    --ink-soft:#675846;
+    --wood:#5b341f;
+    --wood-dark:#3b2115;
+    --wine:#743245;
+    --forest:#2e4738;
+    --forest-dark:#1f3027;
+    --gold:#c79a36;
+    --gold-light:#ead08a;
+    --gold-soft:#f6e5b2;
+    --shadow:rgba(45, 28, 15, .22);
+  }
+
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+
+  body{
+    min-height:100vh;
+    color:var(--ink);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:28px 22px 56px;
+    background:
+      radial-gradient(circle at 20% 0%, rgba(255,255,255,.78) 0 0, transparent 34%),
+      radial-gradient(circle at 80% 10%, rgba(234,208,138,.32) 0 0, transparent 30%),
+      linear-gradient(90deg, rgba(75,45,26,.12), transparent 12%, transparent 88%, rgba(75,45,26,.12)),
+      repeating-linear-gradient(0deg, rgba(71,45,23,.035) 0 1px, transparent 1px 5px),
+      var(--parchment);
+  }
+
+  body::before{
+    content:"";
+    position:fixed;
+    inset:14px;
+    border:10px solid transparent;
+    border-image:linear-gradient(135deg, var(--wood-dark), #8a5a2c, var(--gold), #8a5a2c, var(--wood-dark)) 1;
+    pointer-events:none;
+    opacity:.55;
+    z-index:-1;
+  }
+
+  header{
+    width:100%;
+    max-width:1180px;
+    text-align:center;
+    margin:4px 0 18px;
+    padding:22px 24px 18px;
+    border-radius:28px;
+    background:
+      linear-gradient(180deg, rgba(255,250,240,.78), rgba(244,234,210,.42));
+  }
+
+  .eyebrow{
+    font-family: Georgia, "Times New Roman", serif;
+    font-style:italic;
+    font-weight:600;
+    font-size:clamp(1.05rem, 2vw, 1.35rem);
+    color:var(--wine);
+    letter-spacing:.04em;
+  }
+
+  h1{
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight:700;
+    font-size:clamp(2.35rem, 5vw, 4rem);
+    line-height:1.05;
+    margin:4px 0 0;
+    color:var(--forest-dark);
+    text-shadow:0 2px 0 rgba(255,255,255,.55);
+  }
+
+  .trail{
+    width:100%;
+    max-width:1180px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:8px;
+    margin:14px auto 8px;
+    flex-wrap:wrap;
+    padding:10px 12px;
+    border-radius:999px;
+    background:rgba(255,250,240,.54);
+    box-shadow:inset 0 0 0 1px rgba(91,52,31,.12);
+  }
+
+  .medal{
+    width:46px;
+    height:46px;
+    border-radius:50%;
+    border:3px solid rgba(91,52,31,.55);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:Georgia, "Times New Roman", serif;
+    font-weight:700;
+    font-size:1.08rem;
+    color:var(--wood-dark);
+    background:
+      radial-gradient(circle at 35% 25%, #fff8dc, #e7d0a1 70%);
+    box-shadow:0 3px 0 rgba(91,52,31,.18);
+    transition:all .25s ease;
+    flex:0 0 auto;
+  }
+
+  .medal.done{
+    background:radial-gradient(circle at 35% 25%, #fff2b9, var(--gold) 74%);
+    border-color:#9d7227;
+    color:#2e2417;
+  }
+
+  .medal.current{
+    background:radial-gradient(circle at 35% 25%, #fff2bd, var(--wine) 76%);
+    border-color:var(--gold-light);
+    color:#fff;
+    transform:scale(1.16);
+    box-shadow:0 0 0 4px rgba(234,208,138,.35), 0 5px 0 rgba(91,52,31,.2);
+  }
+
+  .medal-line{
+    width:28px;
+    height:4px;
+    border-radius:999px;
+    background:linear-gradient(90deg, rgba(91,52,31,.25), rgba(199,154,54,.6), rgba(91,52,31,.25));
+    flex:0 0 auto;
+  }
+
+  main{
+    width:100%;
+    max-width:1180px;
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+
+  .stage-card{
+    width:100%;
+    position:relative;
+    margin-top:16px;
+    padding:42px 48px 46px;
+    border-radius:30px;
+    border:6px solid var(--wood);
+    outline:3px solid var(--gold);
+    outline-offset:-14px;
+    background:
+      radial-gradient(circle at 20% 0%, rgba(255,255,255,.75), transparent 34%),
+      linear-gradient(180deg, rgba(255,251,241,.98), rgba(244,234,210,.96)),
+      var(--card);
+    box-shadow:
+      0 20px 38px var(--shadow),
+      inset 0 0 0 2px rgba(255,255,255,.68),
+      inset 0 0 45px rgba(91,52,31,.12);
+  }
+
+  .stage-card::before,
+  .stage-card::after{
+    content:"";
+    position:absolute;
+    left:34px;
+    right:34px;
+    height:8px;
+    border-radius:999px;
+    background:linear-gradient(90deg, transparent, rgba(199,154,54,.8), transparent);
+    pointer-events:none;
+  }
+  .stage-card::before{top:20px;}
+  .stage-card::after{bottom:20px;}
+
+  .frame-text{
+    font-family:Georgia, "Times New Roman", serif;
+    font-style:italic;
+    font-weight:600;
+    color:var(--wine);
+    font-size:clamp(1.35rem, 2.5vw, 1.85rem);
+    margin:0 0 8px;
+  }
+
+  .question{
+    font-family:Georgia, "Times New Roman", serif;
+    font-weight:700;
+    font-size:clamp(1.9rem, 3.7vw, 2.65rem);
+    line-height:1.14;
+    color:var(--forest-dark);
+    margin:0 0 30px;
+  }
+
+  .options{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));
+    gap:20px;
+  }
+
+  .option{
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.58), rgba(246,229,178,.35)),
+      var(--parchment-light);
+    border:3px solid rgba(91,52,31,.25);
+    border-radius:22px;
+    padding:24px 22px;
+    text-align:left;
+    cursor:pointer;
+    font-family:inherit;
+    min-height:132px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:8px;
+    box-shadow:0 8px 0 rgba(91,52,31,.08);
+    transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease, background .18s ease;
+  }
+
+  .option:hover{
+    transform:translateY(-4px);
+    border-color:var(--gold);
+    box-shadow:0 13px 20px rgba(91,52,31,.15);
+  }
+
+  .option:active{ transform:translateY(-1px) scale(.99); }
+
+  .option.selected{
+    background:
+      linear-gradient(180deg, rgba(255,248,220,.25), rgba(92,49,28,.1)),
+      var(--forest);
+    border-color:var(--gold);
+    color:#fff;
+    box-shadow:0 0 0 4px rgba(234,208,138,.28), 0 10px 18px rgba(91,52,31,.18);
+  }
+
+  .option-label{
+    font-family:Georgia, "Times New Roman", serif;
+    font-weight:700;
+    font-size:clamp(1.25rem, 2.2vw, 1.55rem);
+    color:inherit;
+  }
+
+  .option-text{
+    font-size:clamp(1.03rem, 1.8vw, 1.22rem);
+    color:var(--ink-soft);
+    line-height:1.42;
+  }
+
+  .option.selected .option-text{ color:#efe7d5; }
+
+  .option.custom-card{
+    border:3px dashed var(--wine);
+    background:#fff6e9;
+  }
+
+  .option.custom-card:hover{ border-color:var(--wine); }
+
+  .option.custom-card.selected{
+    background:var(--wine);
+    border-style:solid;
+  }
+
+  .custom-box{
+    grid-column:1 / -1;
+    background:#fff6e9;
+    border:3px dashed var(--wine);
+    border-radius:22px;
+    padding:22px;
+    display:flex;
+    flex-direction:column;
+    gap:13px;
+  }
+
+  .custom-box label{
+    font-family:Georgia, "Times New Roman", serif;
+    font-weight:700;
+    color:var(--wine);
+    font-size:1.22rem;
+  }
+
+  .custom-box textarea{
+    font-family:inherit;
+    font-size:1.12rem;
+    padding:16px;
+    border-radius:14px;
+    border:2px solid var(--wood);
+    resize:vertical;
+    min-height:84px;
+    background:#fffdf7;
+    color:var(--ink);
+  }
+
+  .custom-box .custom-btns{
+    display:flex;
+    gap:12px;
+    justify-content:flex-end;
+    flex-wrap:wrap;
+  }
+
+  .custom-btns button{
+    font-family:inherit;
+    font-weight:800;
+    font-size:1rem;
+    padding:12px 22px;
+    border-radius:14px;
+    border:2px solid var(--wood);
+    cursor:pointer;
+    background:var(--card);
+    color:var(--forest-dark);
+  }
+
+  .custom-btns button.confirm{
+    background:var(--forest);
+    color:#fff;
+  }
+
+  .controls{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:34px;
+    gap:14px;
+  }
+
+  button.nav{
+    font-family:inherit;
+    font-weight:800;
+    font-size:clamp(1.05rem, 2vw, 1.22rem);
+    padding:16px 30px;
+    min-height:56px;
+    border-radius:18px;
+    border:3px solid var(--wood);
+    background:
+      linear-gradient(180deg, #fff8e7, #ead8ad);
+    color:var(--wood-dark);
+    cursor:pointer;
+    box-shadow:0 6px 0 rgba(91,52,31,.18);
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+
+  button.nav:hover{
+    background:linear-gradient(180deg, #fff1bf, #d8ad54);
+    transform:translateY(-2px);
+  }
+
+  button.nav:active{
+    transform:translateY(1px);
+    box-shadow:0 3px 0 rgba(91,52,31,.18);
+  }
+
+  button.nav:disabled{
+    opacity:.35;
+    cursor:default;
+  }
+
+  button.nav:disabled:hover{
+    transform:none;
+    background:linear-gradient(180deg, #fff8e7, #ead8ad);
+  }
+
+  button.primary{
+    background:linear-gradient(180deg, #894159, var(--wine));
+    color:#fff;
+    border-color:#512132;
+  }
+
+  button.primary:hover{
+    background:linear-gradient(180deg, #9a4b65, #65283a);
+  }
+
+  .summary h2{
+    font-family:Georgia, "Times New Roman", serif;
+    font-size:clamp(2rem, 4vw, 3rem);
+    color:var(--forest-dark);
+    margin-top:0;
+  }
+
+  .summary-list{
+    list-style:none;
+    margin:0;
+    padding:0;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+
+  .summary-list li{
+    background:rgba(255,250,240,.8);
+    border:2px solid rgba(91,52,31,.18);
+    border-left:9px solid var(--gold);
+    border-radius:16px;
+    padding:16px 20px;
+    display:flex;
+    gap:14px;
+    align-items:baseline;
+    flex-wrap:wrap;
+    box-shadow:0 4px 0 rgba(91,52,31,.06);
+  }
+
+  .summary-num{
+    font-family:Georgia, "Times New Roman", serif;
+    font-weight:700;
+    color:var(--wine);
+    min-width:28px;
+  }
+
+  .summary-frame{
+    font-family:Georgia, "Times New Roman", serif;
+    font-style:italic;
+    color:var(--wine);
+    white-space:nowrap;
+  }
+
+  .summary-choice{ color:var(--ink); }
+
+  .frog{
+    position:absolute;
+    bottom:-22px;
+    right:-20px;
+    width:82px;
+    height:82px;
+    background:radial-gradient(circle at 35% 25%, #f4d98b, var(--gold));
+    border:4px solid var(--wood);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:2.25rem;
+    box-shadow:0 8px 0 rgba(91,52,31,.16);
+  }
+
+  footer{
+    max-width:1180px;
+    margin-top:34px;
+    font-size:.95rem;
+    color:var(--ink-soft);
+    text-align:center;
+    padding:12px 18px;
+    border-radius:999px;
+    background:rgba(255,250,240,.45);
+  }
+
+  @media (max-width:900px){
+    body{padding:20px 14px 42px;}
+    body::before{inset:8px;border-width:6px;}
+    header{padding:16px 12px 10px;margin-bottom:8px;}
+    .trail{gap:4px;border-radius:22px;}
+    .medal{width:38px;height:38px;font-size:.98rem;border-width:2px;}
+    .medal-line{width:15px;height:3px;}
+    .stage-card{
+      padding:34px 22px 38px;
+      border-width:4px;
+      outline-width:2px;
+      outline-offset:-10px;
+      border-radius:24px;
+    }
+    .options{grid-template-columns:repeat(auto-fit, minmax(210px, 1fr));gap:16px;}
+    .option{min-height:150px;padding:22px 20px;}
+    .controls{position:sticky;bottom:10px;background:rgba(244,234,210,.88);padding:10px;border-radius:22px;backdrop-filter:blur(4px);}
+    button.nav{width:48%;padding:15px 12px;}
+    .frog{width:66px;height:66px;font-size:1.85rem;right:-8px;}
+  }
+
+  @media (max-width:560px){
+    .options{grid-template-columns:1fr;}
+    .summary-frame{white-space:normal;}
+  }
+</style>
+
+
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Märchenrezept · Klassenentscheidung</div>
+  <h1>Unser Klassenmärchen</h1>
+</header>
+
+<div class="trail" id="trail"></div>
+
+<main>
+  <div class="stage-card" id="stageCard"></div>
+</main>
+
+<footer>Abstimmung per Handzeichen, ausgewählt wird an der Tafel · zum Neustart Seite neu laden</footer>
+
+<script>
+/* ---------- Inhalt: Held & Bösewicht (Grundauswahl) ---------- */
+const heroOptions = [
+  {label:"Prinzessin", text:"eine schöne Prinzessin", heroType:"royal"},
+  {label:"Prinz", text:"ein armer Prinz", heroType:"royal"},
+  {label:"Magd", text:"eine arme Magd", heroType:"commoner"},
+  {label:"Müllersjunge", text:"ein mutiger Müllersjunge", heroType:"commoner"}
+];
+
+const villainOptions = [
+  {label:"Die Hexe", text:"eine hässliche Hexe", villainType:"hexe"},
+  {label:"Der Drache", text:"ein blutrünstiger Drache", villainType:"drache"},
+  {label:"Die Stiefmutter", text:"eine hässliche Stiefmutter", villainType:"stiefmutter"},
+  {label:"Der König", text:"ein gemeiner König aus dem Nachbarreich", villainType:"koenig"}
+];
+
+/* ---------- Inhalt: passende Sets je Bösewicht ---------- */
+const villainSets = {
+  hexe: {
+    problem: [
+      {label:"Ein Fluch", text:"liegt ein Fluch der Hexe auf dem ganzen Königreich"},
+      {label:"Verzauberte Eltern", text:"wird Mutter oder Vater der Hauptfigur von der Hexe verzaubert und schwer krank"},
+      {label:"Der Zaubertrank", text:"muss die Hauptfigur der Hexe einen seltenen Zaubertrank besorgen, um verschont zu bleiben"}
+    ],
+    hinder: [
+      {label:"Der Apfel", text:"versucht die Hexe, die Hauptfigur mit einem vergifteten Apfel zu täuschen"},
+      {label:"Verwandlung", text:"verwandelt die Hexe die Hauptfigur in ein Tier"},
+      {label:"Eingesperrt", text:"sperrt die Hexe die Hauptfigur hoch oben in ihrem Turm ein"}
+    ],
+    help: [
+      {label:"Gegenzauber", text:"hilft eine gute Fee der Hauptfigur mit einem Gegenzauber"},
+      {label:"Sprechendes Tier", text:"verrät ein sprechendes Tier der Hauptfigur die Schwäche der Hexe"},
+      {label:"Das Zauberbuch", text:"findet die Hauptfigur das Zauberbuch der Hexe und bricht damit den Bann"}
+    ],
+    punish: [
+      {label:"Versteinert", text:"wird die Hexe selbst in Stein verwandelt"},
+      {label:"Verbannt", text:"wird die Hexe für immer aus dem Königreich verbannt"},
+      {label:"Kraftlos", text:"verliert die Hexe für immer ihre Zauberkräfte"}
+    ]
+  },
+  drache: {
+    problem: [
+      {label:"Feuer über dem Dorf", text:"bedroht der Drache das Dorf der Hauptfigur mit seinem Feuer"},
+      {label:"Das Opfer", text:"verlangt der Drache jedes Jahr ein Opfer aus dem Dorf"},
+      {label:"Die Entführung", text:"hat der Drache jemanden aus dem Nachbarreich entführt, den die Hauptfigur retten soll"}
+    ],
+    hinder: [
+      {label:"Verbrannte Felder", text:"verbrennt der Drache die Felder rund um das Dorf der Hauptfigur"},
+      {label:"Die Höhle", text:"sperrt der Drache die Hauptfigur in seiner Höhle ein"},
+      {label:"Feuerangriff", text:"greift der Drache die Hauptfigur mit einer gewaltigen Feuerwand an"}
+    ],
+    help: [
+      {label:"Das Zauberschwert", text:"schenkt ein alter Schmied der Hauptfigur ein magisches Schwert"},
+      {label:"Die Schwachstelle", text:"entdeckt die Hauptfigur die einzige verwundbare Stelle des Drachen"},
+      {label:"Der Ritter", text:"hilft ein tapferer Ritter der Hauptfigur im Kampf"}
+    ],
+    punish: [
+      {label:"Vertrieben", text:"wird der Drache besiegt und für immer vertrieben"},
+      {label:"Eingeschlossen", text:"wird der Drache tief in den Bergen eingeschlossen"},
+      {label:"Verbannt", text:"verlässt der Drache für immer das Königreich"}
+    ]
+  },
+  stiefmutter: {
+    problem: [
+      {label:"Schuften", text:"muss die Hauptfigur für die Stiefmutter von früh bis spät schuften"},
+      {label:"Verstoßen", text:"wird die Hauptfigur von der Stiefmutter aus dem Haus verstoßen"},
+      {label:"Kein Fest", text:"darf die Hauptfigur nicht zum großen Fest, weil die Stiefmutter es verbietet"}
+    ],
+    hinder: [
+      {label:"Unmögliche Aufgaben", text:"gibt die Stiefmutter der Hauptfigur immer neue, unmögliche Aufgaben"},
+      {label:"Versteckte Kleider", text:"versteckt die Stiefmutter die guten Kleider der Hauptfigur"},
+      {label:"Hausarrest", text:"verbietet die Stiefmutter der Hauptfigur, das Haus überhaupt zu verlassen"}
+    ],
+    help: [
+      {label:"Die gute Fee", text:"hilft eine gute Fee der Hauptfigur mit einem Zauber"},
+      {label:"Tiere aus dem Wald", text:"helfen Tiere aus dem Wald der Hauptfigur heimlich bei der Arbeit"},
+      {label:"Eine treue Freundin", text:"steht eine treue Freundin der Hauptfigur heimlich bei"}
+    ],
+    punish: [
+      {label:"Selbst schuften", text:"muss die Stiefmutter von nun an selbst die ganze Arbeit im Haus erledigen"},
+      {label:"Bloßgestellt", text:"wird die Stiefmutter vor dem ganzen Dorf bloßgestellt"},
+      {label:"Fortgejagt", text:"wird die Stiefmutter aus dem Haus gejagt"}
+    ]
+  },
+  koenig: {
+    problem: [
+      {label:"Die Aufgabe", text:"verlangt der König eine unlösbare Aufgabe von der Hauptfigur"},
+      {label:"Verbannung", text:"wird die Hauptfigur vom König ungerecht aus dem Land verbannt"},
+      {label:"Hohe Abgaben", text:"hat der König das Dorf der Hauptfigur mit unfairen, hohen Abgaben belastet"}
+    ],
+    hinder: [
+      {label:"Ins Verlies", text:"lässt der König die Hauptfigur ins Verlies werfen"},
+      {label:"Die Wachen", text:"schickt der König seine Wachen, um die Hauptfigur zu fangen"},
+      {label:"Kopfgeld", text:"setzt der König ein Kopfgeld auf die Ergreifung der Hauptfigur aus"}
+    ],
+    help: [
+      {label:"Die Dorfbewohner", text:"helfen die Dorfbewohner der Hauptfigur heimlich"},
+      {label:"Ein treuer Freund", text:"steht ein treuer Freund der Hauptfigur zur Seite"},
+      {label:"Der Beweis", text:"findet die Hauptfigur einen Beweis für die Ungerechtigkeit des Königs"}
+    ],
+    punish: [
+      {label:"Entmachtet", text:"wird der König entmachtet"},
+      {label:"Öffentliches Geständnis", text:"muss der König sein Unrecht vor dem ganzen Volk eingestehen"},
+      {label:"Davongejagt", text:"wird der König vom eigenen Volk davongejagt"}
+    ]
+  }
+};
+
+/* ---------- Belohnung, abhängig von Held ---------- */
+const rewardSets = {
+  commoner: [
+    {label:"Reichtum", text:"einen großen Schatz und wird dadurch reich"},
+    {label:"Die Hochzeit", text:"die Hand der Prinzessin oder des Prinzen und wird König oder Königin"},
+    {label:"Eigenes Land", text:"ein eigenes Stück Land vom dankbaren Königreich"}
+  ],
+  royal: [
+    {label:"Das Königreich", text:"ihr oder sein Königreich zurück und regiert fortan weise"},
+    {label:"Ein Schatz", text:"einen kostbaren Schatz aus dem Versteck des Bösen"},
+    {label:"Dankbarkeit", text:"die ewige Dankbarkeit des ganzen Volkes"}
+  ]
+};
+
+/* ---------- Allgemeine Sets, falls "Eigene Idee" gewählt wurde ---------- */
+const generic = {
+  problem: [
+    {label:"Große Gefahr", text:"gerät die Hauptfigur in große Gefahr"},
+    {label:"Schwierige Aufgabe", text:"muss die Hauptfigur eine schwierige Aufgabe lösen"},
+    {label:"Bedrohter Mensch", text:"wird ein geliebter Mensch der Hauptfigur bedroht"}
+  ],
+  hinder: [
+    {label:"Aufhalten", text:"versucht das Böse, die Hauptfigur aufzuhalten"},
+    {label:"Die Falle", text:"stellt das Böse der Hauptfigur eine hinterhältige Falle"},
+    {label:"Direkter Angriff", text:"bedroht das Böse die Hauptfigur direkt"}
+  ],
+  help: [
+    {label:"Unerwartete Hilfe", text:"bekommt die Hauptfigur unerwartete Hilfe"},
+    {label:"Eigener Ausweg", text:"findet die Hauptfigur selbst einen klugen Ausweg"},
+    {label:"Treuer Freund", text:"steht ein treuer Freund der Hauptfigur bei"}
+  ],
+  punish: [
+    {label:"Vertrieben", text:"wird das Böse bestraft und vertrieben"},
+    {label:"Wiedergutmachung", text:"muss das Böse sein Unrecht wiedergutmachen"},
+    {label:"Machtlos", text:"verliert das Böse für immer seine Macht"}
+  ],
+  reward: [
+    {label:"Ein Schatz", text:"einen wertvollen Schatz"},
+    {label:"Dankbarkeit", text:"die Dankbarkeit des ganzen Königreichs"},
+    {label:"Neues Leben", text:"ein neues, glückliches Leben"}
+  ]
+};
+
+/* ---------- Stufen-Definition ---------- */
+const stageDefs = [
+  { frame:"Es war einmal …", question:"Wer ist die Hauptfigur?",
+    getOptions: () => heroOptions, tagKey:"heroType" },
+  { frame:"Im gleichen Königreich lebte aber auch …", question:"Wer ist das Böse?",
+    getOptions: () => villainOptions, tagKey:"villainType" },
+  { frame:"Eines Tages …", question:"Welches Problem hat die Hauptfigur? Welche Aufgabe muss sie bewältigen?",
+    getOptions: (tags) => (villainSets[tags.villainType] && villainSets[tags.villainType].problem) || generic.problem },
+  { frame:"Doch da …", question:"Was macht das Böse, um die Lösung des Problems zu verhindern?",
+    getOptions: (tags) => (villainSets[tags.villainType] && villainSets[tags.villainType].hinder) || generic.hinder },
+  { frame:"Zum Glück …", question:"Wie und mit welcher Hilfe schafft die Hauptfigur es, das Böse zu überwinden?",
+    getOptions: (tags) => (villainSets[tags.villainType] && villainSets[tags.villainType].help) || generic.help },
+  { frame:"Zur Strafe …", question:"Wie wird das Böse bestraft?",
+    getOptions: (tags) => (villainSets[tags.villainType] && villainSets[tags.villainType].punish) || generic.punish },
+  { frame:"Der/Die … bekam …", question:"Womit wird die Hauptfigur belohnt?",
+    getOptions: (tags) => (rewardSets[tags.heroType]) || generic.reward },
+  { frame:"… und wenn sie nicht gestorben sind,", question:"dann leben sie noch heute.",
+    fixedEnding:true, endingText:"So endet unser Märchen – Zeit, es aufzuschreiben!" }
+];
+
+/* ---------- Zustand ---------- */
+let current = 0;
+let chosenTexts = new Array(stageDefs.length).fill(null);
+let chosenTags = {};
+let customModeActive = false;
+
+const trailEl = document.getElementById('trail');
+const cardEl = document.getElementById('stageCard');
+
+function renderTrail(finalState){
+  trailEl.innerHTML = '';
+  stageDefs.forEach((s, i) => {
+    const m = document.createElement('div');
+    m.className = 'medal' + ((chosenTexts[i] !== null || finalState) ? ' done' : '') + (i === current && !finalState ? ' current' : '');
+    m.textContent = i + 1;
+    trailEl.appendChild(m);
+    if(i < stageDefs.length - 1){
+      const line = document.createElement('div');
+      line.className = 'medal-line';
+      trailEl.appendChild(line);
+    }
+  });
+}
+
+function isCustomChosen(options, text){
+  if(text === null) return false;
+  return !options.some(o => o.text === text);
+}
+
+function renderStage(){
+  if(current >= stageDefs.length){
+    renderSummary();
+    return;
+  }
+  const s = stageDefs[current];
+
+  if(s.fixedEnding){
+    cardEl.innerHTML = `
+      <div class="frame-text">${s.frame}</div>
+      <div class="question">${s.question}</div>
+      <div class="options"><div class="option" style="cursor:default;">
+        <span class="option-text">${s.endingText}</span>
+      </div></div>
+      <div class="controls">
+        <button class="nav" onclick="prevStage()">← Zurück</button>
+        <button class="nav primary" onclick="finish()">Märchen fertigstellen</button>
+      </div>
+      <div class="frog">🐸</div>`;
+    renderTrail();
+    return;
+  }
+
+  const options = s.getOptions(chosenTags);
+  const customChosen = isCustomChosen(options, chosenTexts[current]);
+
+  let html = `<div class="frame-text">${s.frame}</div><div class="question">${s.question}</div><div class="options">`;
+
+  options.forEach((opt) => {
+    const sel = (chosenTexts[current] === opt.text) ? ' selected' : '';
+    html += `<button class="option${sel}" onclick="selectOption(${JSON.stringify(opt).replace(/"/g,'&quot;')})">
+      <span class="option-label">${opt.label}</span>
+      <span class="option-text">${opt.text}</span>
+    </button>`;
+  });
+
+  if(customModeActive){
+    const prefill = customChosen ? chosenTexts[current] : '';
+    html += `<div class="custom-box">
+      <label>✏️ Eigene Idee eintragen</label>
+      <textarea id="customInput" placeholder="Schreibt hier eure eigene Idee auf …">${prefill}</textarea>
+      <div class="custom-btns">
+        <button onclick="cancelCustom()">Abbrechen</button>
+        <button class="confirm" onclick="confirmCustom()">Übernehmen</button>
+      </div>
+    </div>`;
+  } else {
+    const sel = customChosen ? ' selected' : '';
+    html += `<button class="option custom-card${sel}" onclick="openCustom()">
+      <span class="option-label">✏️ Eigene Idee</span>
+      <span class="option-text">${customChosen ? chosenTexts[current] : 'Tippt hier eure eigene Idee ein'}</span>
+    </button>`;
+  }
+
+  html += `</div>
+    <div class="controls">
+      <button class="nav" onclick="prevStage()" ${current === 0 ? 'disabled' : ''}>← Zurück</button>
+      <button class="nav primary" onclick="nextStage()" ${chosenTexts[current] === null ? 'disabled' : ''}>Weiter →</button>
+    </div>
+    <div class="frog">🐸</div>`;
+
+  cardEl.innerHTML = html;
+  renderTrail();
+}
+
+function selectOption(opt){
+  chosenTexts[current] = opt.text;
+  if(stageDefs[current].tagKey === "heroType") chosenTags.heroType = opt.heroType;
+  if(stageDefs[current].tagKey === "villainType") chosenTags.villainType = opt.villainType;
+  for(let k = current + 1; k < chosenTexts.length; k++) chosenTexts[k] = null;
+  customModeActive = false;
+  renderStage();
+}
+
+function openCustom(){
+  customModeActive = true;
+  renderStage();
+  setTimeout(() => { const el = document.getElementById('customInput'); if(el) el.focus(); }, 0);
+}
+
+function cancelCustom(){
+  customModeActive = false;
+  renderStage();
+}
+
+function confirmCustom(){
+  const val = document.getElementById('customInput').value.trim();
+  if(!val) return;
+  chosenTexts[current] = val;
+  if(stageDefs[current].tagKey === "heroType") delete chosenTags.heroType;
+  if(stageDefs[current].tagKey === "villainType") delete chosenTags.villainType;
+  for(let k = current + 1; k < chosenTexts.length; k++) chosenTexts[k] = null;
+  customModeActive = false;
+  renderStage();
+}
+
+function nextStage(){
+  current++;
+  customModeActive = false;
+  renderStage();
+}
+
+function prevStage(){
+  current--;
+  customModeActive = false;
+  renderStage();
+}
+
+function finish(){
+  chosenTexts[current] = stageDefs[current].endingText;
+  current++;
+  renderStage();
+}
+
+function renderSummary(){
+  let html = `<div class="summary">
+    <h2>Unser Märchenskelett</h2>
+    <p style="color:var(--ink-soft); margin-top:-6px;">Diese Bausteine schreibt die Klasse jetzt gemeinsam zu ganzen Sätzen aus.</p>
+    <ul class="summary-list">`;
+  stageDefs.forEach((s, i) => {
+    html += `<li>
+      <span class="summary-num">${i+1}.</span>
+      <span class="summary-frame">${s.frame}</span>
+      <span class="summary-choice">${chosenTexts[i]}</span>
+    </li>`;
+  });
+  html += `</ul>
+    <div class="controls" style="justify-content:center; margin-top:34px;">
+      <button class="nav primary" onclick="location.reload()">Neues Märchen beginnen</button>
+    </div>
+  </div>`;
+  cardEl.innerHTML = html;
+  renderTrail(true);
+}
+
+renderStage();
+</script>
+
+</body>
+</html>
